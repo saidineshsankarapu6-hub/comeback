@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comeback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f46e5%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%237c3aed%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ec4899%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22url(%23f)%22%2F%3E%3Cg%20transform%3D%22translate(8%208)%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012a9%209%200%201%200%209-9%209.75%209.75%200%200%200-6.74%202.74L3%208%22%2F%3E%3Cpath%20d%3D%22M3%203v5h5%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%223.6%22%20fill%3D%22%23fbbf24%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="browse">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lgA)"/><g transform="translate(8 8)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g><circle cx="20" cy="20" r="3.6" fill="#fbbf24"/></svg>
+      <span>come<b>back</b></span>
+    </a>
+    <nav class="nav">
+      <button class="nav-link active" data-view="browse">Browse</button>
+      <button class="nav-link" data-view="mine">My Reports<span class="nav-badge hidden" id="navBadge">0</span></button>
+      <button class="nav-link" data-view="chats">Chats<span class="nav-badge hidden" id="chatBadge">0</span></button>
+      <button class="nav-link" data-view="how">How it works</button>
+    </nav>
+    <div class="auth-area">
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+      <button class="btn btn-primary" id="reportBtn"><span class="plus">+</span> Report item</button>
+      <button class="btn btn-google" id="loginBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span>Sign in</span>
+      </button>
+      <div class="user-chip hidden" id="userChip">
+        <img id="userAvatar" alt="">
+        <button class="link" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="config-warning hidden" id="configWarning">
+    Firebase is not configured yet. Paste your project config into <code>firebase-config.js</code> (see README).
+  </div>
+
+  <!-- BROWSE -->
+  <section class="view" id="view-browse">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="pill"><span class="dot"></span> Live on campus · powered by Google Firebase</span>
+          <h1>Lost something?<br>Make it a <span class="grad-text">comeback.</span></h1>
+          <p class="sub">The campus lost &amp; found that actually works. Report it, snap a photo, and our smart matching connects you with the person who found it.</p>
+
+          <div class="search">
+            <svg class="search-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Search wallets, ID cards, earphones...">
+            <select id="categoryFilter"><option value="">All categories</option></select>
+            <select id="locationFilter"><option value="">Anywhere</option></select>
+            <button class="btn btn-primary search-btn" id="searchBtn" type="button">Search</button>
+          </div>
+          <div class="chips" id="typeChips">
+            <button class="chip active" data-type="">All items</button>
+            <button class="chip chip-lost" data-type="lost"><i></i>Lost</button>
+            <button class="chip chip-found" data-type="found"><i></i>Found</button>
+            <button class="chip chip-ret" data-type="returned"><i></i>Returned</button>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=75&auto=format&fit=crop" alt="">
+          </div>
+          <div class="fcard fcard-1">
+            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=160&q=70&auto=format&fit=crop" alt="">
+            <div><em class="t-lost">LOST</em><b>White AirPods</b><span>📍 Library · 2h ago</span></div>
+          </div>
+          <div class="fcard fcard-2">
+            <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=160&q=70&auto=format&fit=crop" alt="">
+            <div><em class="t-found">FOUND</em><b>Earbuds in case</b><span>📍 Library · 1h ago</span></div>
+          </div>
+          <div class="match-badge"><span class="spark">✨</span><div><b>92% match</b><small>Smart matching</small></div></div>
+          <div class="fcard fcard-3"><span class="ok">✓</span><div><b>Reunited!</b><span>Returned to owner</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="stats">
+        <div class="stat"><div class="stat-ico s-red">🔎</div><div><span id="statLost">0</span><small>Lost right now</small></div></div>
+        <div class="stat"><div class="stat-ico s-green">📦</div><div><span id="statFound">0</span><small>Found, waiting</small></div></div>
+        <div class="stat"><div class="stat-ico s-blue">🤝</div><div><span id="statReturned">0</span><small>Reunited</small></div></div>
+        <div class="stat"><div class="stat-ico s-yellow">✨</div><div><span id="statMatches">0</span><small>Smart matches</small></div></div>
+      </div>
+
+      <div class="section-head">
+        <h2>Browse by category</h2>
+      </div>
+      <div class="cats" id="catTiles"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 id="listTitle">Recently reported</h2>
+          <p class="demo-note hidden" id="demoNote">Live reports from students appear first, followed by a few sample items.</p>
+        </div>
+        <span class="count" id="resultCount"></span>
+      </div>
+      <div class="grid" id="itemGrid"></div>
+      <div class="empty hidden" id="emptyState">
+        <div class="empty-ico">🧐</div>
+        <p>No items match your search.</p>
+      </div>
+
+      <div class="section-head hidden" id="heroesHead">
+        <div>
+          <h2>🏆 Campus heroes</h2>
+          <p class="demo-note">Students who returned the most found items to their owners.</p>
+        </div>
+      </div>
+      <div class="heroes" id="heroesList"></div>
+
+      <div class="cta">
+        <div>
+          <h3>Found something on campus?</h3>
+          <p>Post it in 30 seconds and help a fellow student get it back.</p>
+        </div>
+        <button class="btn btn-light" id="ctaBtn">Report a found item →</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- MY REPORTS -->
+  <section class="view hidden" id="view-mine">
+    <main>
+      <div class="page-title"><h2>My reports</h2><p class="muted">Your items, smart matches and claim requests.</p></div>
+      <div id="mineSignedOut" class="empty"><div class="empty-ico">🔐</div><p>Sign in with Google to see your reports, matches and claim requests.</p></div>
+      <div id="mineContent" class="hidden">
+        <h3 class="subhead">📬 Claim requests</h3>
+        <div id="claimsList" class="claims"></div>
+        <h3 class="subhead">📋 My items &amp; matches</h3>
+        <div id="mineList" class="mine-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- CHATS -->
+  <section class="view hidden" id="view-chats">
+    <main>
+      <div class="page-title"><h2>Chats</h2><p class="muted">Talk to the finder or owner and arrange the handover.</p></div>
+      <div id="chatsSignedOut" class="empty"><div class="empty-ico">💬</div><p>Sign in with Google to see your chats.</p></div>
+      <div class="messenger hidden" id="messenger">
+        <aside class="chat-list" id="chatList"></aside>
+        <div class="chat-pane">
+          <div class="chat-placeholder" id="chatPlaceholder"><div class="empty-ico">💬</div><p>Select a conversation</p></div>
+          <div class="chat hidden" id="chatBox">
+            <div class="chat-head">
+              <button type="button" class="icon-btn back" id="chatBack" title="Back">←</button>
+              <div class="thumb" id="chatThumb"></div>
+              <div class="chat-who"><h3 id="chatTitle"></h3><small class="muted" id="chatSub"></small></div>
+              <button type="button" class="btn btn-sm btn-ghost block-btn" id="chatBlock">🚫 Block</button>
+            </div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" maxlength="500" placeholder="Type a message..." autocomplete="off">
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- HOW -->
+  <section class="view hidden" id="view-how">
+    <main>
+      <div class="page-title"><h2>How it works</h2><p class="muted">From "I lost it" to "got it back", powered by Google Firebase.</p></div>
+      <div class="steps">
+        <div class="step"><div class="step-ico s-blue">🔐</div><h4>Sign in with Google</h4><p>Firebase Authentication ties every report to a real student account.</p></div>
+        <div class="step"><div class="step-ico s-red">📸</div><h4>Report lost or found</h4><p>Add a photo, category, location and description in under a minute.</p></div>
+        <div class="step"><div class="step-ico s-yellow">✨</div><h4>Smart matching</h4><p>We score category, keywords, location and date to surface likely matches instantly.</p></div>
+        <div class="step"><div class="step-ico s-green">🤝</div><h4>Verify &amp; reunite</h4><p>Owners answer the finder's secret question. Approving opens a private chat. No phone numbers or emails are shared.</p></div>
+        <div class="step"><div class="step-ico s-red">💬</div><h4>Chat &amp; hand over</h4><p>Once approved, owner and finder chat in real time and agree where to meet, or collect it from the handover point.</p></div>
+      </div>
+    </main>
+  </section>
+
+  <footer class="footer">
+    <svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lgB)"/><g transform="translate(8 8)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g><circle cx="20" cy="20" r="3.6" fill="#fbbf24"/></svg>
+    <span><b>comeback</b> · Made with ❤️ for our campus · Built on Google Firebase</span>
+  </footer>
+
+  <!-- REPORT MODAL -->
+  <dialog id="reportModal" class="modal">
+    <form id="reportForm" method="dialog">
+      <div class="modal-head">
+        <h3>Report an item</h3>
+        <button type="button" class="x" data-close>&times;</button>
+      </div>
+      <div class="toggle">
+        <label><input type="radio" name="type" value="lost" checked><span>😟 I lost something</span></label>
+        <label><input type="radio" name="type" value="found"><span>🙌 I found something</span></label>
+      </div>
+      <div class="photo-ai">
+        <label class="file">
+          <span class="drop">📷 <b>Add a photo</b><small>JPG / PNG, auto-compressed</small></span>
+          <input type="file" name="photo" accept="image/*" id="photoInput">
+          <img id="photoPreview" class="hidden" alt="Preview">
+        </label>
+      </div>
+      <label>Item name<input name="title" required maxlength="60" placeholder="e.g. Black boAt earbuds"></label>
+      <div class="row">
+        <label>Category<select name="category" required id="formCategory"></select></label>
+        <label>Location<select name="location" required id="formLocation"></select></label>
+      </div>
+      <label>Date<input type="date" name="date" required id="formDate"></label>
+      <label>Description<textarea name="description" rows="3" maxlength="400" required placeholder="Colour, brand, stickers, what was inside..."></textarea></label>
+      <div class="row found-only hidden">
+        <label>📍 Where is it now?
+          <select name="handover">
+            <option>With me (finder)</option>
+            <option>Security office</option>
+            <option>Library help desk</option>
+            <option>Department office</option>
+            <option>Hostel warden</option>
+          </select>
+        </label>
+        <label>🔒 Verification question
+          <input name="question" maxlength="120" placeholder="e.g. What sticker is on the back?">
+        </label>
+      </div>
+      <button class="btn btn-primary wide" id="submitReport" type="submit">Post report</button>
+    </form>
+  </dialog>
+
+  <!-- DETAIL MODAL -->
+  <dialog id="detailModal" class="modal modal-wide">
+    <div id="detailBody"></div>
+  </dialog>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

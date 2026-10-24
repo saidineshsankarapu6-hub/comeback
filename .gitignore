@@ -1,0 +1,6 @@
+# Reference screenshot (not part of the app)
+*.jpeg
+node_modules/
+.vercel/
+.firebase/
+.DS_Store

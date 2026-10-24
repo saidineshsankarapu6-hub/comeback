@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Items: anyone can browse; signed-in users post; only the owner edits or deletes.
+    match /items/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'open';
+      allow update, delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Blocks: doc id is "<blocker uid>_<blocked uid>". Only the blocker manages it.
+    match /blocks/{id} {
+      allow read: if request.auth != null
+        && (resource.data.by == request.auth.uid || resource.data.user == request.auth.uid);
+      allow create, update: if request.auth != null
+        && request.resource.data.by == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.user;
+      allow delete: if request.auth != null && resource.data.by == request.auth.uid;
+    }
+
+    // Claims: only the item owner and the claimant can see them.
+    match /claims/{id} {
+      function signedIn() { return request.auth != null; }
+      function isOwner() { return signedIn() && resource.data.ownerUid == request.auth.uid; }
+      function isClaimant() { return signedIn() && resource.data.claimantUid == request.auth.uid; }
+      function blockedBy() { return resource.data.get('blockedBy', ''); }
+      function blockedByOther() { return resource.data.status == 'blocked' && blockedBy() != request.auth.uid; }
+      function onlyBlockFields() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'blockedBy']);
+      }
+      function isBlocking() {
+        return request.resource.data.status == 'blocked' && request.resource.data.get('blockedBy', '') == request.auth.uid;
+      }
+      function isUnblocking() {
+        return resource.data.status == 'blocked' && blockedBy() == request.auth.uid
+          && request.resource.data.status == 'approved';
+      }
+
+      allow read: if isOwner() || isClaimant();
+
+      // A blocked person cannot send new claims to the person who blocked them.
+      allow create: if signedIn()
+        && request.resource.data.claimantUid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.ownerUid + '_' + request.auth.uid));
+
+      // Owner: approve / reject / block / unblock. Claimant: only block or unblock.
+      // Nobody can undo a block made by the other person.
+      allow update: if !blockedByOther()
+        && (isOwner() || (isClaimant() && onlyBlockFields() && (isBlocking() || isUnblocking())));
+
+      // Chat: only the two people on an approved (not blocked) claim.
+      match /messages/{msgId} {
+        function claim() { return get(/databases/$(database)/documents/claims/$(id)).data; }
+        function isParty() {
+          return request.auth != null && claim().status == 'approved'
+            && (claim().ownerUid == request.auth.uid || claim().claimantUid == request.auth.uid);
+        }
+        allow read: if isParty();
+        allow create: if isParty()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 500;
+      }
+    }
+  }
+}
